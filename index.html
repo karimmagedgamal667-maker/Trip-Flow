@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>TripFlow | إدارة الرحلات</title>
+<style>
+:root{--bg:#0b0c0e;--panel:#141619;--panel2:#191c20;--line:#292d32;--gold:#c9a45c;--gold2:#e2c17e;--text:#f3f0e9;--muted:#92979e;--green:#54b88a;--red:#e47777;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#292216 0,transparent 36%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sidebar{background:#101214;border-left:1px solid var(--line);padding:25px 17px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 9px 28px}.brand-mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,var(--gold2),#8e6c32);display:grid;place-items:center;color:#16130d;font-size:22px;font-weight:bold}.brand b{font-size:21px;letter-spacing:.4px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.nav-label{color:#777e85;font-size:11px;padding:10px 12px 8px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#aeb3b8;text-align:right;padding:13px 14px;border-radius:12px;display:flex;align-items:center;gap:12px;font-size:14px}.nav button .ico{width:21px;text-align:center;color:var(--gold2);font-size:17px}.nav button.active,.nav button:hover{background:#28231a;color:#fff}.nav button.active{box-shadow:inset -3px 0 var(--gold)}
+.sidebar-foot{position:absolute;bottom:22px;right:18px;left:18px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:11px;line-height:1.8}
+main{padding:30px clamp(17px,3vw,42px);max-width:1600px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:28px}.eyebrow{color:var(--gold2);font-size:12px;margin-bottom:8px}.topbar h1{font-size:27px;margin:0}.top-actions{display:flex;align-items:center;gap:10px}.date-chip,.user-chip{border:1px solid var(--line);background:var(--panel);padding:10px 13px;border-radius:12px;color:#c4c8cc;font-size:12px}.user-chip{display:flex;align-items:center;gap:9px}.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#3b3020;color:var(--gold2);font-weight:bold}
+.page{display:none}.page.active{display:block}.welcome{display:flex;align-items:center;justify-content:space-between;gap:15px;background:linear-gradient(110deg,#292216,#171717 65%);border:1px solid #51432a;border-radius:22px;padding:25px 27px;margin-bottom:20px;overflow:hidden}.welcome h2{font-size:23px;margin:0 0 8px}.welcome p{margin:0;color:#b6b0a4;font-size:13px;line-height:1.8}.welcome-mark{font-size:62px;color:#9b7b42;opacity:.75}
+.btn{border:1px solid #80683b;background:linear-gradient(135deg,#d6b56e,#a7803e);color:#17130c;padding:11px 16px;border-radius:11px;font-weight:bold;font-size:13px}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:#202328;color:#e9e5dc;border-color:var(--line)}.btn.danger{background:#392020;color:#ffb4b4;border-color:#673737}.btn.small{padding:8px 11px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat,.card{background:linear-gradient(145deg,#171a1e,#121416);border:1px solid var(--line);border-radius:var(--radius)}.stat{padding:18px}.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:34px;height:34px;border-radius:11px;background:#2a2419;color:var(--gold2);display:grid;place-items:center;font-size:17px}.stat strong{display:block;font-size:25px;margin-top:13px;font-weight:600}.stat small{color:var(--muted);font-size:11px}.content-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}.card{padding:19px;margin-bottom:15px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.card h3{font-size:15px;margin:0}.muted{color:var(--muted);font-size:12px}.trip-row{display:flex;align-items:center;gap:13px;padding:12px 0;border-top:1px solid #25292e}.trip-thumb{width:54px;height:48px;border-radius:12px;background:linear-gradient(135deg,#65502c,#242a29);display:grid;place-items:center;font-size:23px}.trip-info{flex:1}.trip-info b{font-size:13px}.trip-info small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.pill{display:inline-block;border-radius:30px;padding:5px 9px;font-size:10px;background:#24372e;color:#7ed5a8}.pill.pending{background:#3a3020;color:#e5c17b}.pill.cancel{background:#3b2525;color:#e99a9a}
+.activity{display:grid;gap:15px}.activity-item{display:flex;gap:11px;align-items:flex-start}.activity-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);margin-top:5px;box-shadow:0 0 0 5px #332a1b}.activity-item b{font-size:12px}.activity-item small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px;flex-wrap:wrap}.toolbar h2{margin:0;font-size:21px}.search{background:#15181b;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:10px;min-width:210px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:650px;background:#131619}th,td{text-align:right;padding:14px 15px;border-bottom:1px solid #272b30;font-size:12px;white-space:nowrap}th{color:#aaa;font-weight:normal;background:#191d21}td{color:#e3e1dc}tr:last-child td{border-bottom:0}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{color:#b9bdc1;font-size:12px}.field input,.field select,.field textarea{width:100%;background:#0f1214;border:1px solid #30353b;color:#f2f0eb;padding:12px;border-radius:10px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.form-actions{display:flex;gap:9px;justify-content:flex-start;margin-top:16px}.empty{padding:35px;text-align:center;color:var(--muted);font-size:13px}
+.calc-result{background:#211d15;border:1px solid #57472c;border-radius:13px;padding:16px;margin-top:14px}.calc-result strong{font-size:24px;color:var(--gold2)}
+.toast{position:fixed;bottom:22px;left:22px;background:#202820;border:1px solid #3d6548;color:#b6f0c7;padding:13px 17px;border-radius:12px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;font-size:13px}.toast.show{opacity:1;transform:translateY(0)}
+.mobile-menu{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:13px 14px;border-left:0;border-bottom:1px solid var(--line)}.brand{padding:2px 4px 12px}.sidebar-foot{display:none}.nav{display:flex;overflow:auto;padding-bottom:3px}.nav-label{display:none}.nav button{white-space:nowrap;padding:10px 12px}.nav button .ico{width:auto}.stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}main{padding-top:20px}}
+@media(max-width:520px){.topbar{align-items:flex-start}.topbar h1{font-size:21px}.date-chip{display:none}.welcome{padding:19px}.welcome-mark{display:none}.welcome h2{font-size:19px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:21px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.user-chip{font-size:0}.user-chip .avatar{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">T</div><div><b>TripFlow</b><small>إدارة الرحلات بذكاء</small></div></div>
+  <div class="nav-label">القائمة الرئيسية</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>الرئيسية</button>
+    <button data-page="trips"><span class="ico">⌖</span>الرحلات</button>
+    <button data-page="bookings"><span class="ico">♙</span>الحجوزات والعملاء</button>
+    <button data-page="expenses"><span class="ico">₪</span>المصروفات</button>
+    <button data-page="calculator"><span class="ico">＋</span>حاسبة الرحلة</button>
+    <button data-page="partners"><span class="ico">♧</span>الشركاء والمهام</button>
+  </nav>
+  <div class="sidebar-foot">نسخة تجريبية محلية<br>البيانات محفوظة على هذا الجهاز فقط</div>
+</aside>
+<main>
+  <header class="topbar">
+    <div><div class="eyebrow">مساحة العمل الخاصة بكم</div><h1 id="pageTitle">لوحة التحكم</h1></div>
+    <div class="top-actions"><div class="date-chip" id="today"></div><div class="user-chip"><span class="avatar">T</span> فريق TripFlow</div></div>
+  </header>
+
+  <section class="page active" id="dashboard">
+    <div class="welcome"><div><div class="eyebrow">أهلاً بيكم في TripFlow</div><h2>كل تفاصيل رحلاتكم في مكان واحد</h2><p>تابعوا البرامج والحجوزات والمصروفات، وخلي قراراتكم مبنية على أرقام واضحة.</p></div><div class="welcome-mark">✧</div></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-head"><span>الرحلات المسجلة</span><span class="stat-icon">⌖</span></div><strong id="statTrips">0</strong><small>إجمالي البرامج</small></div>
+      <div class="stat"><div class="stat-head"><span>الحجوزات</span><span class="stat-icon">♙</span></div><strong id="statBookings">0</strong><small>إجمالي العملاء</small></div>
+      <div class="stat"><div class="stat-head"><span>إجمالي المقبوضات</span><span class="stat-icon">₪</span></div><strong id="statIncome">0 ج.م</strong><small>من الحجوزات المسجلة</small></div>
+      <div class="stat"><div class="stat-head"><span>المصروفات المسجلة</span><span class="stat-icon">↗</span></div><strong id="statExpenses">0 ج.م</strong><small>مصروفات التشغيل</small></div>
+    </div>
+    <div class="content-grid">
+      <div class="card"><div class="card-head"><h3>أحدث الرحلات</h3><button class="btn secondary small" onclick="showPage('trips')">عرض الكل</button></div><div id="recentTrips"></div></div>
+      <div class="card"><div class="card-head"><h3>ملخص سريع</h3><span class="muted">نظرة عامة</span></div><div class="activity">
+        <div class="activity-item"><span class="activity-dot"></span><div><b>سجلوا أول رحلة</b><small>أضيفوا برنامج الرحلة وتاريخها وسعر الفرد.</small></div></div>
+        <div class="activity-item"><span class="activity-dot"></span><div><b>تابعوا الحجوزات</b><small>سجلوا بيانات العملاء والمبالغ المدفوعة.</small></div></div>
+        <div class="activity-item"><span class="activity-dot"></span><div><b>راقبوا المصروفات</b><small>سجلوا كل تكلفة علشان تعرفوا صافي النتيجة.</small></div></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="page" id="trips">
+    <div class="toolbar"><h2>إدارة الرحلات</h2><button class="btn" onclick="openForm('tripForm')">＋ إضافة رحلة</button></div>
+    <div class="card" id="tripForm" hidden><div class="card-head"><h3>بيانات رحلة جديدة</h3><button class="btn secondary small" onclick="closeForm('tripForm')">إغلاق</button></div>
+      <form id="addTrip" class="form-grid">
+        <div class="field"><label>اسم الرحلة</label><input name="name" required placeholder="مثال: مغامرة الفيوم"></div>
+        <div class="field"><label>الوجهة</label><input name="destination" required placeholder="الفيوم"></div>
+        <div class="field"><label>تاريخ الرحلة</label><input name="date" type="date"></div>
+        <div class="field"><label>سعر الفرد (جنيه)</label><input name="price" type="number" min="0" required></div>
+        <div class="field"><label>عدد المقاعد</label><input name="seats" type="number" min="1" value="10"></div>
+        <div class="field"><label>الحالة</label><select name="status"><option>تجهيز</option><option>الحجز مفتوح</option><option>مكتملة</option><option>ملغاة</option></select></div>
+        <div class="field full"><label>ملاحظات</label><textarea name="notes" rows="2" placeholder="تفاصيل أو ملاحظات داخلية"></textarea></div>
+        <div class="field full form-actions"><button class="btn">حفظ الرحلة</button></div>
+      </form>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>اسم الرحلة</th><th>الوجهة</th><th>التاريخ</th><th>سعر الفرد</th><th>المقاعد</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="tripsTable"></tbody></table></div>
+  </section>
+
+  <section class="page" id="bookings">
+    <div class="toolbar"><h2>الحجوزات والعملاء</h2><button class="btn" onclick="openForm('bookingForm')">＋ إضافة حجز</button></div>
+    <div class="card" id="bookingForm" hidden><div class="card-head"><h3>تسجيل حجز جديد</h3><button class="btn secondary small" onclick="closeForm('bookingForm')">إغلاق</button></div>
+      <form id="addBooking" class="form-grid">
+        <div class="field"><label>اسم العميل</label><input name="customer" required></div>
+        <div class="field"><label>رقم الهاتف</label><input name="phone" type="tel" placeholder="01xxxxxxxxx"></div>
+        <div class="field"><label>الرحلة</label><select name="trip" id="bookingTrip" required></select></div>
+        <div class="field"><label>عدد الأفراد</label><input name="people" type="number" min="1" value="1" required></div>
+        <div class="field"><label>المبلغ المدفوع (جنيه)</label><input name="paid" type="number" min="0" value="0"></div>
+        <div class="field"><label>حالة الحجز</label><select name="status"><option>مؤكد</option><option>مبدئي</option><option>ملغي</option></select></div>
+        <div class="field full form-actions"><button class="btn">حفظ الحجز</button></div>
+      </form>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>العميل</th><th>الهاتف</th><th>الرحلة</th><th>الأفراد</th><th>المدفوع</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="bookingsTable"></tbody></table></div>
+  </section>
+
+  <section class="page" id="expenses">
+    <div class="toolbar"><h2>المصروفات</h2><button class="btn" onclick="openForm('expenseForm')">＋ تسجيل مصروف</button></div>
+    <div class="card" id="expenseForm" hidden><div class="card-head"><h3>مصروف جديد</h3><button class="btn secondary small" onclick="closeForm('expenseForm')">إغلاق</button></div>
+      <form id="addExpense" class="form-grid">
+        <div class="field"><label>بيان المصروف</label><input name="title" required placeholder="إيجار ميكروباص"></div>
+        <div class="field"><label>القيمة (جنيه)</label><input name="amount" type="number" min="1" required></div>
+        <div class="field"><label>التصنيف</label><select name="category"><option>نقل</option><option>إقامة</option><option>وجبات</option><option>أنشطة</option><option>تسويق</option><option>أخرى</option></select></div>
+        <div class="field"><label>التاريخ</label><input name="date" type="date" id="expenseDate"></div>
+        <div class="field full form-actions"><button class="btn">حفظ المصروف</button></div>
+      </form>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>البيان</th><th>التصنيف</th><th>التاريخ</th><th>القيمة</th><th>إجراء</th></tr></thead><tbody id="expensesTable"></tbody></table></div>
+  </section>
+
+  <section class="page" id="calculator">
+    <div class="toolbar"><h2>حاسبة تكلفة الرحلة</h2><span class="muted">تقدير مبدئي قبل التسعير</span></div>
+    <div class="card"><div class="form-grid">
+      <div class="field"><label>عدد المسافرين</label><input id="cPeople" type="number" min="1" value="10"></div>
+      <div class="field"><label>تكلفة النقل</label><input id="cTransport" type="number" min="0" value="12000"></div>
+      <div class="field"><label>الإقامة</label><input id="cStay" type="number" min="0" value="12000"></div>
+      <div class="field"><label>الوجبات</label><input id="cFood" type="number" min="0" value="5000"></div>
+      <div class="field"><label>الأنشطة والدخول</label><input id="cActivities" type="number" min="0" value="3000"></div>
+      <div class="field"><label>التشغيل والتجهيزات</label><input id="cOther" type="number" min="0" value="3000"></div>
+      <div class="field"><label>هامش الربح المستهدف للفرد</label><input id="cProfit" type="number" min="0" value="1000"></div>
+    </div>
+    <div class="calc-result"><div class="muted">التكلفة الإجمالية</div><strong id="cTotal">0 ج.م</strong><div class="muted" style="margin-top:12px">التكلفة التقديرية للفرد</div><strong id="cPer">0 ج.م</strong><div class="muted" style="margin-top:12px">سعر البيع المقترح للفرد</div><strong id="cSell">0 ج.م</strong></div>
+    <p class="muted">الأرقام تقديرية فقط. أضيفوا الضرائب والرسوم والتأمين والاحتياطي وأي تكاليف غير مدخلة قبل اعتماد سعر البيع.</p>
+    </div>
+  </section>
+
+  <section class="page" id="partners">
+    <div class="toolbar"><h2>الشركاء والمهام</h2><span class="muted">مساحة لتنظيم المسؤوليات</span></div>
+    <div class="content-grid">
+      <div class="card"><div class="card-head"><h3>توزيع الأدوار المقترح</h3></div>
+        <div class="trip-row"><div class="stat-icon">✦</div><div class="trip-info"><b>التسويق والمبيعات</b><small>المحتوى والإعلانات ومتابعة العملاء</small></div><span class="pill pending">يُحدد الاسم</span></div>
+        <div class="trip-row"><div class="stat-icon">⌖</div><div class="trip-info"><b>التشغيل والموردون</b><small>النقل والإقامة والأنشطة وخط السير</small></div><span class="pill pending">يُحدد الاسم</span></div>
+        <div class="trip-row"><div class="stat-icon">₪</div><div class="trip-info"><b>المالية والإدارة</b><small>الميزانية والتحصيل والمصروفات والتقارير</small></div><span class="pill pending">يُحدد الاسم</span></div>
+      </div>
+      <div class="card"><div class="card-head"><h3>ملاحظات مهمة</h3></div><p class="muted" style="line-height:2">• وثّقوا مساهمة كل شريك ونسبة الملكية.<br>• افصلوا بين ملكية المشروع ومقابل العمل.<br>• اتفقوا على صلاحيات الصرف واعتماد المصروفات.<br>• احتفظوا بنسخة من العقود والفواتير.</p></div>
+    </div>
+  </section>
+  <footer class="muted" style="text-align:center;padding:20px">TripFlow © <span id="year"></span> — نسخة أولية للتجربة الداخلية</footer>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='tripflow_demo_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"trips":[],"bookings":[],"expenses":[]}');
+const money=n=>new Intl.NumberFormat('ar-EG',{maximumFractionDigits:0}).format(Number(n)||0)+' ج.م';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render();toast('تم حفظ البيانات على هذا الجهاز');}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const names={dashboard:'لوحة التحكم',trips:'إدارة الرحلات',bookings:'الحجوزات والعملاء',expenses:'المصروفات',calculator:'حاسبة تكلفة الرحلة',partners:'الشركاء والمهام'};document.getElementById('pageTitle').textContent=names[id];}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function openForm(id){document.getElementById(id).hidden=false;document.getElementById(id).scrollIntoView({behavior:'smooth',block:'nearest'})}
+function closeForm(id){document.getElementById(id).hidden=true}
+function del(type,id){if(confirm('متأكد من حذف السجل؟')){db[type]=db[type].filter(x=>x.id!==id);save()}}
+function statusPill(s){return `<span class="pill ${s==='ملغي'||s==='ملغاة'?'cancel':s==='مبدئي'||s==='تجهيز'?'pending':''}">${esc(s)}</span>`}
+document.getElementById('addTrip').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);db.trips.unshift({id:Date.now(),name:f.get('name'),destination:f.get('destination'),date:f.get('date'),price:+f.get('price'),seats:+f.get('seats'),status:f.get('status'),notes:f.get('notes')});e.target.reset();closeForm('tripForm');save()});
+document.getElementById('addBooking').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);db.bookings.unshift({id:Date.now(),customer:f.get('customer'),phone:f.get('phone'),trip:f.get('trip'),people:+f.get('people'),paid:+f.get('paid'),status:f.get('status')});e.target.reset();closeForm('bookingForm');save()});
+document.getElementById('addExpense').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);db.expenses.unshift({id:Date.now(),title:f.get('title'),amount:+f.get('amount'),category:f.get('category'),date:f.get('date')});e.target.reset();closeForm('expenseForm');save()});
+function render(){
+ document.getElementById('statTrips').textContent=db.trips.length;
+ document.getElementById('statBookings').textContent=db.bookings.length;
+ document.getElementById('statIncome').textContent=money(db.bookings.reduce((a,b)=>a+b.paid,0));
+ document.getElementById('statExpenses').textContent=money(db.expenses.reduce((a,b)=>a+b.amount,0));
+ document.getElementById('recentTrips').innerHTML=db.trips.slice(0,4).map(t=>`<div class="trip-row"><div class="trip-thumb">✧</div><div class="trip-info"><b>${esc(t.name)}</b><small>${esc(t.destination)} · ${esc(t.date||'التاريخ غير محدد')}</small></div>${statusPill(t.status)}</div>`).join('')||'<div class="empty">لسه مفيش رحلات. أضيفوا أول برنامج ليكم.</div>';
+ document.getElementById('tripsTable').innerHTML=db.trips.map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.destination)}</td><td>${esc(t.date||'—')}</td><td>${money(t.price)}</td><td>${t.seats}</td><td>${statusPill(t.status)}</td><td><button class="btn danger small" onclick="del('trips',${t.id})">حذف</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">لا توجد رحلات مسجلة</td></tr>';
+ document.getElementById('bookingTrip').innerHTML=db.trips.map(t=>`<option value="${esc(t.name)}">${esc(t.name)}</option>`).join('')||'<option value="">أضيفوا رحلة أولاً</option>';
+ document.getElementById('tripsTable').closest('table').querySelector('tbody').innerHTML=document.getElementById('tripsTable').innerHTML;
+ document.getElementById('bookingsTable').innerHTML=db.bookings.map(b=>`<tr><td>${esc(b.customer)}</td><td>${esc(b.phone||'—')}</td><td>${esc(b.trip)}</td><td>${b.people}</td><td>${money(b.paid)}</td><td>${statusPill(b.status)}</td><td><button class="btn danger small" onclick="del('bookings',${b.id})">حذف</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">لا توجد حجوزات مسجلة</td></tr>';
+ document.getElementById('expensesTable').innerHTML=db.expenses.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.category)}</td><td>${esc(x.date||'—')}</td><td>${money(x.amount)}</td><td><button class="btn danger small" onclick="del('expenses',${x.id})">حذف</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا توجد مصروفات مسجلة</td></tr>';
+}
+function calc(){let ids=['cTransport','cStay','cFood','cActivities','cOther'];let total=ids.reduce((a,id)=>a+(+document.getElementById(id).value||0),0),people=Math.max(1,+document.getElementById('cPeople').value||1),profit=+document.getElementById('cProfit').value||0;document.getElementById('cTotal').textContent=money(total);document.getElementById('cPer').textContent=money(total/people);document.getElementById('cSell').textContent=money(Math.ceil(total/people+profit))}
+['cPeople','cTransport','cStay','cFood','cActivities','cOther','cProfit'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+const now=new Date();document.getElementById('today').textContent=now.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});document.getElementById('year').textContent=now.getFullYear();document.getElementById('expenseDate').value=now.toISOString().slice(0,10);render();calc();
+</script>
+</body></html>
